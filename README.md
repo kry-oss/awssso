@@ -10,7 +10,7 @@ A CLI for AWS SSO — discover your accounts and roles, configure `~/.aws/config
 brew install kry-oss/tap/awssso
 ```
 
-No GitHub token is needed. Upgrade with `brew upgrade awssso`.
+Upgrade with `brew upgrade awssso`.
 
 Shell integration is added to your `.zshrc`, `.bashrc`, or `config.fish` automatically during installation. **Open a new terminal window** (or `source` your rc file) for it to take effect.
 
