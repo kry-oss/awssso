@@ -1,0 +1,63 @@
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - binary: awssso
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - darwin
+      - linux
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: "checksums.txt"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^ci:"
+      - Merge pull request
+      - Merge branch
+
+brews:
+  - name: awssso
+    repository:
+      owner: kry-oss
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    directory: Formula
+    homepage: "https://github.com/kry-oss/awssso"
+    description: "AWS SSO helper — setup and login made easy"
+    license: "MIT"
+    install: |
+      bin.install "awssso"
+    post_install: |
+      system "#{bin}/awssso", "setup-shell"
+    caveats: |
+      Shell integration has been added to your rc file automatically.
+      Open a new terminal window (or source your rc file) for it to take effect:
+        source ~/.zshrc    # zsh
+        source ~/.bashrc   # bash
+
+      If it wasn't added (e.g. non-standard shell or wrong file detected), run:
+        awssso setup-shell             # auto-detect
+        awssso setup-shell --shell zsh # force a specific shell
+
+      Or add to your rc file manually:
+        eval "$(awssso init)"   # zsh / bash
+        awssso init | source    # fish
